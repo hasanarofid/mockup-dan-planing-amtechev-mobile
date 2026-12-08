@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amtech EV — Installer Portal Mockup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261208b">
+</head>
+<body>
+  <div class="showcase">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo-amtech-header.png" alt="Amtech EV">
+        <span class="sidebar-subtitle">Installer &amp; Admin · 13 Screens</span>
+      </div>
+
+      <nav class="screen-nav" aria-label="Mockup Screens">
+        <div class="nav-category">Role: Installer</div>
+        <button class="screen-nav-btn active" data-target="login" onclick="goTo('login')">01 · Login</button>
+        <button class="screen-nav-btn" data-target="home" onclick="goTo('home')">02 · Home</button>
+        <button class="screen-nav-btn" data-target="select-job" onclick="goTo('select-job')">03 · Select Job</button>
+        <button class="screen-nav-btn" data-target="claim-details" onclick="goTo('claim-details')">04 · Claim Details</button>
+        <button class="screen-nav-btn" data-target="photos-receipts" onclick="goTo('photos-receipts')">05 · Photos &amp; Receipts</button>
+        <button class="screen-nav-btn" data-target="review-claim" onclick="goTo('review-claim')">06 · Review Claim</button>
+        <button class="screen-nav-btn" data-target="claim-history" onclick="goTo('claim-history')">07 · Claim History</button>
+        <button class="screen-nav-btn" data-target="payment-history" onclick="goTo('payment-history')">08 · Payment History</button>
+        <button class="screen-nav-btn" data-target="notifications" onclick="goTo('notifications')">09 · Firebase Notifications</button>
+
+        <div class="nav-category">Role: Admin</div>
+        <button class="screen-nav-btn" data-target="admin-assign" onclick="goTo('admin-assign')">10 · Assign &amp; Notify</button>
+        <button class="screen-nav-btn" data-target="admin-review" onclick="goTo('admin-review')">11 · Claim &amp; Payment Review</button>
+        <button class="screen-nav-btn" data-target="admin-alerts" onclick="goTo('admin-alerts')">12 · Admin Alerts</button>
+
+        <div class="nav-category">Account</div>
+        <button class="screen-nav-btn" data-target="profile" onclick="goTo('profile')">13 · Profile</button>
+      </nav>
+
+      <div class="sidebar-hint">
+        Mockup interaktif dari Figma <strong>Mockup-AmtechEv</strong>. Klik tombol, pilih job, ubah kuantiti item, atau navigasi antar tab di dalam frame HP.
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="phone-frame">
+
+        <!-- 01 · Login -->
+        <section class="screen active" data-screen="login">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-login">
+            <img class="logo-login" src="assets/logo-amtech-ev.png" alt="Amtech EV">
+            <p class="header-tag">INSTALLER PORTAL</p>
+          </header>
+          <div class="content">
+            <h1 class="h1-login">Welcome back</h1>
+            <p class="lead-text">Manage your installation claims<br>with ease.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="login-phone">Phone number</label>
+              <input id="login-phone" class="text-input" type="tel" value="012 345 6789">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="login-pass">Password</label>
+              <input id="login-pass" class="text-input" type="password" value="••••••••">
+            </div>
+
+            <button class="text-link-right" type="button" onclick="alert('Please contact Amtech EV admin to reset your password.')">Forgot password?</button>
+
+            <button class="btn-primary" type="button" onclick="goTo('home')">Log in</button>
+          </div>
+          <div class="bottom-actions">
+            <p class="action-card-sub" style="text-align:center;font-weight:500;">Need help? Contact admin</p>
+          </div>
+        </section>
+
+        <!-- 02 · Home -->
+        <section class="screen" data-screen="home">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <h1 class="header-title">Home</h1>
+              <div class="header-actions">
+                <img class="logo-header" src="assets/logo-amtech-header.png" alt="Amtech EV">
+                <button class="bell-btn" type="button" onclick="goTo('notifications')" aria-label="Notifications">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span class="bell-badge"></span>
+                </button>
+                <button class="avatar-btn" type="button" onclick="goTo('profile')" aria-label="Profile">AR</button>
+              </div>
+            </div>
+          </header>
+          <div class="content">
+            <div>
+              <h2 class="h1-home">Hello, Ahmad</h2>
+              <p class="lead-text">What would you like to do?</p>
+            </div>
+
+            <button class="hero-card" type="button" onclick="goTo('select-job')">
+              <img src="assets/plus.svg" alt="" width="32" height="32">
+              <div class="hero-card-title">Submit a new claim</div>
+              <div class="hero-card-desc">Choose a job and submit your claim<br>in 4 easy steps.</div>
+              <div class="hero-card-cta">
+                <span>Get started</span>
+                <img src="assets/chev-white.svg" alt="" width="24" height="24">
+              </div>
+            </button>
+
+            <button class="action-card" type="button" onclick="goTo('claim-history')">
+              <img src="assets/receipt.svg" alt="" width="26" height="26">
+              <div class="action-card-body">
+                <span class="action-card-title">Claim history</span>
+                <span class="action-card-sub">Check your claim status</span>
+              </div>
+              <img src="assets/chev-dark.svg" alt="" width="20" height="20">
+            </button>
+
+            <button class="action-card" type="button" onclick="goTo('payment-history')">
+              <img src="assets/wallet.svg" alt="" width="26" height="26">
+              <div class="action-card-body">
+                <span class="action-card-title">Payment history</span>
+                <span class="action-card-sub">View your received payments</span>
+              </div>
+              <img src="assets/chev-dark.svg" alt="" width="20" height="20">
+            </button>
+
+            <div class="info-banner">
+              <img src="assets/check-3.svg" alt="" width="24" height="24">
+              <p style="font-size:15px;font-weight:500;line-height:1.45;">2 verified jobs are ready for you to claim.</p>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab active" type="button" onclick="goTo('home')">
+                <img src="assets/home-active.svg" alt="">
+                <span>Home</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('claim-history')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Claims</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('payment-history')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Payments</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 03 · Select Job -->
+        <section class="screen" data-screen="select-job">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('home')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Select a job</h1>
+            </div>
+            <p class="step-label">STEP 1 OF 4</p>
+            <div class="progress-track">
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+            </div>
+          </header>
+          <div class="content">
+            <h2 class="h2-title">Select a completed job</h2>
+            <p class="sub-text">Only jobs verified by the admin are shown here.</p>
+            <p class="section-kicker">2 AVAILABLE JOBS</p>
+
+            <button class="job-card selected" type="button" onclick="selectJob('#EV-0248', 'Nur Aisyah', 'Seksyen 7, Shah Alam', '18 Jun 2026', this)">
+              <div class="job-ref-row">
+                <span class="job-ref">#EV-0248</span>
+                <span class="job-radio">◉</span>
+              </div>
+              <div class="job-name">Nur Aisyah</div>
+              <div class="job-meta">Seksyen 7, Shah Alam<br>18 Jun 2026</div>
+              <span class="badge badge-green">Job verified</span>
+            </button>
+
+            <button class="job-card" type="button" onclick="selectJob('#EV-0245', 'Lim Wei Jian', 'USJ 9, Subang Jaya', '17 Jun 2026', this)">
+              <div class="job-ref-row">
+                <span class="job-ref">#EV-0245</span>
+                <span class="job-radio">○</span>
+              </div>
+              <div class="job-name">Lim Wei Jian</div>
+              <div class="job-meta">USJ 9, Subang Jaya<br>17 Jun 2026</div>
+              <span class="badge badge-green">Job verified</span>
+            </button>
+
+            <div class="info-banner-col">
+              <p style="font-size:16px;font-weight:600;line-height:1.45;">No need to enter details again</p>
+              <p style="font-size:15px;font-weight:400;line-height:1.45;">Customer details are filled in from the installation record.</p>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <button class="btn-primary" type="button" onclick="goTo('claim-details')">Continue</button>
+          </div>
+        </section>
+
+        <!-- 04 · Claim Details -->
+        <section class="screen" data-screen="claim-details">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('select-job')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Claim details</h1>
+            </div>
+            <p class="step-label">STEP 2 OF 4</p>
+            <div class="progress-track">
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg"></div>
+              <div class="progress-seg"></div>
+            </div>
+          </header>
+          <div class="content">
+            <div class="card" style="padding:16px;gap:4px;border-radius:12px;">
+              <p id="details-job-title" style="font-size:17px;font-weight:700;">#EV-0248 · Nur Aisyah</p>
+              <p id="details-job-meta" style="font-size:14px;color:var(--text-secondary);">Seksyen 7, Shah Alam · 18 Jun 2026</p>
+            </div>
+
+            <h2 class="h2-title">Claim details</h2>
+            <p class="sub-text">Adjust only the quantities you need. Amounts are calculated automatically.</p>
+
+            <div class="info-banner-col" style="gap:6px;">
+              <div class="summary-row" style="font-size:17px;">
+                <span class="summary-row-label">Basic installation</span>
+                <span class="summary-row-val">RM250</span>
+              </div>
+              <p style="font-size:14px;color:var(--brand-green);">Includes up to 5 meters of cable</p>
+            </div>
+
+            <div class="card" style="gap:16px;">
+              <h3 style="font-size:19px;font-weight:700;">Actual costs</h3>
+              <div class="field-group" style="gap:6px;">
+                <label class="field-label" for="cost-transport">Transport</label>
+                <div class="money-input-wrap">
+                  <span class="money-prefix">RM</span>
+                  <input id="cost-transport" class="money-input" type="number" step="0.5" min="0" value="40.00" oninput="updateCost('transport', this.value)">
+                </div>
+                <div style="background:var(--bg-mint);border-radius:8px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;">
+                  <div>
+                    <p style="font-size:12px;font-weight:700;color:var(--brand-green);">Lalamove Car Rate · 12.4 km</p>
+                    <p style="font-size:12px;color:var(--text-secondary);">Shah Alam HQ → Seksyen 7 · <strong>RM28.50</strong></p>
+                  </div>
+                  <button type="button" onclick="applyLalamoveRate(28.50)" style="background:var(--brand-green);color:#fff;border:none;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Use Rate</button>
+                </div>
+              </div>
+              <div class="field-group" style="gap:6px;">
+                <label class="field-label" for="cost-material">Material purchase</label>
+                <div class="money-input-wrap">
+                  <span class="money-prefix">RM</span>
+                  <input id="cost-material" class="money-input" type="number" step="1" min="0" value="60.00" oninput="updateCost('material', this.value)">
+                </div>
+                <p style="font-size:13px;color:var(--text-secondary);">Receipt required · subject to approval</p>
+              </div>
+            </div>
+
+            <div class="card" style="gap:18px;">
+              <h3 style="font-size:19px;font-weight:700;">Additional work</h3>
+
+              <div class="field-group" style="gap:9px;">
+                <div>
+                  <p class="field-label">Extra cable</p>
+                  <p style="font-size:14px;color:var(--text-secondary);">RM20 / meter</p>
+                </div>
+                <div class="stepper-row">
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('cable', -1)">−</button>
+                  <div id="qty-cable" class="stepper-val">3</div>
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('cable', 1)">+</button>
+                  <span id="amt-cable" class="stepper-amount">RM60</span>
+                </div>
+              </div>
+
+              <div class="field-group" style="gap:9px;">
+                <div>
+                  <p class="field-label">Extra hole</p>
+                  <p style="font-size:14px;color:var(--text-secondary);">RM30 / hole</p>
+                </div>
+                <div class="stepper-row">
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('hole', -1)">−</button>
+                  <div id="qty-hole" class="stepper-val">1</div>
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('hole', 1)">+</button>
+                  <span id="amt-hole" class="stepper-amount">RM30</span>
+                </div>
+              </div>
+
+              <div class="field-group" style="gap:9px;">
+                <div>
+                  <p class="field-label">Hacking &amp; conceal</p>
+                  <p style="font-size:14px;color:var(--text-secondary);">RM50 / meter</p>
+                </div>
+                <div class="stepper-row">
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('hacking', -1)">−</button>
+                  <div id="qty-hacking" class="stepper-val">0</div>
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('hacking', 1)">+</button>
+                  <span id="amt-hacking" class="stepper-amount">RM0</span>
+                </div>
+              </div>
+
+              <div class="field-group" style="gap:9px;">
+                <div>
+                  <p class="field-label">Grounding (3 rods)</p>
+                  <p style="font-size:14px;color:var(--text-secondary);">RM250 / set</p>
+                </div>
+                <div class="stepper-row">
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('grounding', -1)">−</button>
+                  <div id="qty-grounding" class="stepper-val">0</div>
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('grounding', 1)">+</button>
+                  <span id="amt-grounding" class="stepper-amount">RM0</span>
+                </div>
+              </div>
+
+              <div class="field-group" style="gap:9px;">
+                <div>
+                  <p class="field-label">Additional grounding rod</p>
+                  <p style="font-size:14px;color:var(--text-secondary);">RM30 / rod</p>
+                </div>
+                <div class="stepper-row">
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('rod', -1)">−</button>
+                  <div id="qty-rod" class="stepper-val">0</div>
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('rod', 1)">+</button>
+                  <span id="amt-rod" class="stepper-amount">RM0</span>
+                </div>
+              </div>
+
+              <div class="field-group" style="gap:9px;">
+                <div>
+                  <p class="field-label">Enclosure box installation</p>
+                  <p style="font-size:14px;color:var(--text-secondary);">RM50 / unit</p>
+                </div>
+                <div class="stepper-row">
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('enclosure', -1)">−</button>
+                  <div id="qty-enclosure" class="stepper-val">0</div>
+                  <button class="stepper-btn" type="button" onclick="adjustAddon('enclosure', 1)">+</button>
+                  <span id="amt-enclosure" class="stepper-amount">RM0</span>
+                </div>
+              </div>
+            </div>
+
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.45;">
+              Standard grounding materials are supplied by Amtech EV. Deductions are managed by admin.
+            </p>
+          </div>
+          <div class="bottom-actions">
+            <div class="summary-row" style="font-size:18px;">
+              <span class="summary-row-label">Total claim</span>
+              <span id="details-total" class="summary-row-val">RM440.00</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-secondary);">Calculated automatically</p>
+            <button class="btn-primary" type="button" onclick="goTo('photos-receipts')">Continue to photos &amp; receipts</button>
+          </div>
+        </section>
+
+        <!-- 05 · Photos & Receipts -->
+        <section class="screen" data-screen="photos-receipts">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('claim-details')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Photos &amp; receipts</h1>
+            </div>
+            <p class="step-label">STEP 3 OF 4</p>
+            <div class="progress-track">
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg"></div>
+            </div>
+          </header>
+          <div class="content">
+            <h2 class="h2-title">Add proof of work</h2>
+            <p class="sub-text">Take photos with your phone or choose from your gallery.</p>
+
+            <div class="field-group" style="gap:12px;">
+              <div class="summary-row" style="font-size:17px;">
+                <span class="summary-row-label">Installation photos</span>
+                <span id="photos-count" class="summary-row-val">2 photos</span>
+              </div>
+              <div id="photos-list" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="file-row">
+                  <img src="assets/file.svg" alt="" width="24" height="24">
+                  <div class="file-info">
+                    <div class="file-name">Completed-installation.jpg</div>
+                    <div class="file-meta">Work photo · 1.2 MB</div>
+                  </div>
+                  <img src="assets/check-2.svg" alt="" width="20" height="20">
+                </div>
+                <div class="file-row">
+                  <img src="assets/file.svg" alt="" width="24" height="24">
+                  <div class="file-info">
+                    <div class="file-name">Cable-routing.jpg</div>
+                    <div class="file-meta">Work photo · 0.8 MB</div>
+                  </div>
+                  <img src="assets/check-2.svg" alt="" width="20" height="20">
+                </div>
+              </div>
+              <button class="btn-outline" type="button" onclick="addMockAttachment('photo')">
+                <img src="assets/camera.svg" alt="">
+                <span>Take / add photos</span>
+              </button>
+            </div>
+
+            <div class="field-group" style="gap:12px;">
+              <h3 style="font-size:18px;font-weight:600;">Material purchase receipts</h3>
+              <p id="receipt-req-text" style="font-size:14px;color:var(--text-secondary);">Required for the RM60.00 material purchase.</p>
+              <div id="receipts-list" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="file-row">
+                  <img src="assets/file.svg" alt="" width="24" height="24">
+                  <div class="file-info">
+                    <div class="file-name">Material-receipt.jpg</div>
+                    <div class="file-meta">Receipt · 0.5 MB</div>
+                  </div>
+                  <img src="assets/check-2.svg" alt="" width="20" height="20">
+                </div>
+              </div>
+              <button class="btn-outline" type="button" onclick="addMockAttachment('receipt')">
+                <img src="assets/file.svg" alt="">
+                <span>Add receipt</span>
+              </button>
+            </div>
+
+            <p style="font-size:13px;color:var(--text-secondary);">JPG, PNG or PDF · Maximum 10 MB per file.</p>
+
+            <div class="info-banner-col">
+              <p style="font-size:16px;font-weight:600;line-height:1.45;">Make sure photos are clear</p>
+              <p style="font-size:15px;font-weight:400;line-height:1.45;">Photos must show the completed installation. Receipt amounts must be readable.</p>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <button class="btn-primary" type="button" onclick="goTo('review-claim')">Review claim</button>
+          </div>
+        </section>
+
+        <!-- 06 · Review Claim -->
+        <section class="screen" data-screen="review-claim">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('photos-receipts')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Review claim</h1>
+            </div>
+            <p class="step-label">STEP 4 OF 4</p>
+            <div class="progress-track">
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg filled"></div>
+              <div class="progress-seg filled"></div>
+            </div>
+          </header>
+          <div class="content">
+            <h2 class="h2-title">Review before submitting</h2>
+            <p class="sub-text">Make sure your details and claim amount are correct.</p>
+
+            <div class="card" style="gap:6px;">
+              <div class="summary-row" style="font-size:14px;">
+                <span class="summary-row-label">Selected job</span>
+                <button type="button" onclick="goTo('select-job')" style="background:none;border:none;font:inherit;font-weight:600;color:var(--text-primary);cursor:pointer;">Edit</button>
+              </div>
+              <p id="review-job-name" style="font-size:21px;font-weight:700;">Nur Aisyah</p>
+              <p id="review-job-line1" style="font-size:15px;color:var(--text-secondary);">#EV-0248 · 18 Jun 2026</p>
+              <p id="review-job-line2" style="font-size:15px;color:var(--text-secondary);">Seksyen 7, Shah Alam</p>
+            </div>
+
+            <div class="card" style="gap:13px;">
+              <div class="summary-row" style="font-size:16px;">
+                <span class="summary-row-label">Claim details</span>
+                <button type="button" onclick="goTo('claim-details')" style="background:none;border:none;font:inherit;font-weight:600;color:var(--text-primary);cursor:pointer;">Edit</button>
+              </div>
+              <div id="review-breakdown" style="display:flex;flex-direction:column;gap:13px;"></div>
+              <div class="summary-total-box">
+                <span>Total</span>
+                <span id="review-total">RM440.00</span>
+              </div>
+            </div>
+
+            <div class="card" style="flex-direction:row;align-items:center;gap:12px;padding:16px;border-radius:12px;">
+              <img src="assets/check-1.svg" alt="" width="24" height="24">
+              <p id="review-attachments" style="font-size:16px;font-weight:600;">2 installation photos · 1 receipt</p>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:flex-start;">
+              <img src="assets/check-1.svg" alt="" width="24" height="24">
+              <p style="font-size:15px;line-height:1.45;">I confirm the work is complete and the claim details are accurate.</p>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <button class="btn-primary" type="button" onclick="goTo('claim-history')">Submit claim</button>
+            <p style="font-size:13px;color:var(--text-secondary);text-align:center;">Your claim will be reviewed by Finance.</p>
+          </div>
+        </section>
+
+        <!-- 07 · Claim History -->
+        <section class="screen" data-screen="claim-history">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('home')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Claim history</h1>
+            </div>
+          </header>
+          <div class="content">
+            <div class="info-banner-col">
+              <p style="font-size:17px;font-weight:700;">✓  Claim submitted successfully</p>
+              <p style="font-size:14px;">Reference: CLM-0268 · 18 Jun 2026</p>
+            </div>
+
+            <button class="month-select" type="button">
+              <span>Jun 2026</span>
+              <span style="font-size:20px;font-weight:400;">⌄</span>
+            </button>
+
+            <div class="card">
+              <div class="summary-row" style="font-size:18px;">
+                <span class="summary-row-label">#EV-0248</span>
+                <span class="summary-row-val">RM440.00</span>
+              </div>
+              <p style="font-size:17px;font-weight:600;">Nur Aisyah</p>
+              <span class="badge badge-amber">Under review</span>
+              <p style="font-size:14px;color:var(--text-secondary);">Submitted on 18 Jun 2026</p>
+              <div class="timeline-box">
+                <p style="font-weight:500;color:var(--brand-green);">✓  Job verified by admin</p>
+                <p style="font-weight:600;color:var(--badge-amber-text);">●  Awaiting Finance review</p>
+                <p style="color:var(--text-secondary);">○  Payment after approval</p>
+              </div>
+            </div>
+
+            <div class="card" style="gap:8px;">
+              <div class="summary-row" style="font-size:17px;">
+                <span class="summary-row-label">#EV-0246</span>
+                <span class="summary-row-val">RM350.00</span>
+              </div>
+              <p style="font-size:14px;color:var(--text-secondary);">Tan Kok Seng · 17 Jun 2026</p>
+              <span class="badge badge-blue">Approved</span>
+              <p style="font-size:14px;font-weight:500;color:var(--text-secondary);">Awaiting payment</p>
+            </div>
+
+            <div class="card" style="gap:8px;">
+              <div class="summary-row" style="font-size:17px;">
+                <span class="summary-row-label">#EV-0239</span>
+                <span class="summary-row-val">RM500.00</span>
+              </div>
+              <p style="font-size:14px;color:var(--text-secondary);">Siti Hajar · 14 Jun 2026</p>
+              <span class="badge badge-green">Paid</span>
+              <p style="font-size:14px;font-weight:500;color:var(--text-secondary);">Payment received on 14 Jun 2026</p>
+            </div>
+
+            <div class="card" style="gap:8px;">
+              <div class="summary-row" style="font-size:17px;">
+                <span class="summary-row-label">#EV-0237</span>
+                <span class="summary-row-val">RM300.00</span>
+              </div>
+              <p style="font-size:14px;color:var(--text-secondary);">Mohd Farid · 13 Jun 2026</p>
+              <span class="badge badge-red">Action required</span>
+              <p style="font-size:14px;font-weight:500;color:var(--badge-red-text);">Receipt is unclear. Please upload it again.</p>
+              <button type="button" onclick="goTo('photos-receipts')" style="background:none;border:none;padding:0;text-align:left;font:inherit;font-size:15px;font-weight:600;color:var(--brand-green);cursor:pointer;">Update claim →</button>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab" type="button" onclick="goTo('home')">
+                <img src="assets/home-inactive.svg" alt="">
+                <span>Home</span>
+              </button>
+              <button class="nav-tab active" type="button" onclick="goTo('claim-history')">
+                <img src="assets/claims-active.svg" alt="">
+                <span>Claims</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('payment-history')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Payments</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 08 · Payment History -->
+        <section class="screen" data-screen="payment-history">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('home')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Payment history</h1>
+            </div>
+          </header>
+          <div class="content">
+            <div class="payment-hero">
+              <p class="payment-hero-kicker">TOTAL RECEIVED · JUN 2026</p>
+              <p class="payment-hero-amount">RM1,150.00</p>
+              <p class="payment-hero-sub">3 payments received</p>
+            </div>
+
+            <button class="month-select" type="button">
+              <span>Jun 2026</span>
+              <span style="font-size:20px;font-weight:400;">⌄</span>
+            </button>
+
+            <h2 style="font-size:20px;font-weight:700;">Payments received</h2>
+
+            <div class="card">
+              <div class="summary-row" style="font-size:19px;">
+                <span class="summary-row-label" style="font-weight:700;">RM500.00</span>
+                <span class="badge badge-green">Paid</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">#EV-0239 · Siti Hajar</p>
+              <p style="font-size:14px;color:var(--text-secondary);">14 Jun 2026 · Bank transfer</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Reference: PAY-0614-012</p>
+              <button class="btn-proof" type="button" onclick="openProofModal('PAY-0614-012', 'RM500.00', '#EV-0239 · Siti Hajar')">
+                <span>View payment proof</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="summary-row" style="font-size:19px;">
+                <span class="summary-row-label" style="font-weight:700;">RM350.00</span>
+                <span class="badge badge-green">Paid</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">#EV-0228 · Daniel Lee</p>
+              <p style="font-size:14px;color:var(--text-secondary);">07 Jun 2026 · Bank transfer</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Reference: PAY-0607-009</p>
+              <button class="btn-proof" type="button" onclick="openProofModal('PAY-0607-009', 'RM350.00', '#EV-0228 · Daniel Lee')">
+                <span>View payment proof</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <div class="card">
+              <div class="summary-row" style="font-size:19px;">
+                <span class="summary-row-label" style="font-weight:700;">RM300.00</span>
+                <span class="badge badge-green">Paid</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">#EV-0216 · Azlan Ismail</p>
+              <p style="font-size:14px;color:var(--text-secondary);">02 Jun 2026 · Bank transfer</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Reference: PAY-0602-005</p>
+              <button class="btn-proof" type="button" onclick="openProofModal('PAY-0602-005', 'RM300.00', '#EV-0216 · Azlan Ismail')">
+                <span>View payment proof</span>
+                <span>→</span>
+              </button>
+            </div>
+
+            <p style="font-size:13px;color:var(--text-secondary);line-height:1.45;">
+              Payments are recorded by Finance. Contact admin if a payment is missing.
+            </p>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab" type="button" onclick="goTo('home')">
+                <img src="assets/home-inactive.svg" alt="">
+                <span>Home</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('claim-history')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Claims</span>
+              </button>
+              <button class="nav-tab active" type="button" onclick="goTo('payment-history')">
+                <img src="assets/payments-active.svg" alt="">
+                <span>Payments</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 09 · Firebase Notifications (Installer) -->
+        <section class="screen" data-screen="notifications">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('home')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Notifications</h1>
+            </div>
+          </header>
+          <div class="content">
+            <button class="btn-outline" type="button" onclick="triggerPushPopup('New Job Assigned (#EV-0249)', 'Faridah Hassan · Bandar Utama · 19 Jun 2026. Tap to accept job.', 'notifications')">
+              <span>Simulate Firebase Push Pop-up</span>
+            </button>
+
+            <div class="notif-item unread">
+              <div class="summary-row">
+                <span class="badge badge-amber" id="job-ev0249-status">New Job · Pending Accept</span>
+                <span style="font-size:12px;color:var(--text-secondary);">Just now</span>
+              </div>
+              <p style="font-size:16px;font-weight:700;">#EV-0249 · Faridah Hassan</p>
+              <p style="font-size:14px;color:var(--text-secondary);">Bandar Utama, PJ · 19 Jun 2026</p>
+              <button id="btn-accept-ev0249" class="btn-primary" type="button" style="min-height:46px;padding:12px;margin-top:4px;" onclick="acceptJobFromNotif()">Accept Job</button>
+            </div>
+
+            <div class="notif-item" onclick="goTo('photos-receipts')">
+              <div class="summary-row">
+                <span class="badge badge-red">Action required</span>
+                <span style="font-size:12px;color:var(--text-secondary);">1h ago</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">#EV-0237 · Receipt unclear</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Tap to re-upload receipt in Step 3.</p>
+            </div>
+
+            <div class="notif-item" onclick="goTo('payment-history')">
+              <div class="summary-row">
+                <span class="badge badge-green">Payment received</span>
+                <span style="font-size:12px;color:var(--text-secondary);">Yesterday</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">RM500.00 paid · #EV-0239</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Reference: PAY-0614-012</p>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab" type="button" onclick="goTo('home')">
+                <img src="assets/home-inactive.svg" alt="">
+                <span>Home</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('claim-history')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Claims</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('payment-history')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Payments</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 10 · Admin · Assign & Notify -->
+        <section class="screen" data-screen="admin-assign">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <h1 class="header-title">Assign Job</h1>
+              <div class="header-actions">
+                <span class="badge badge-blue">Installation Admin</span>
+                <button class="bell-btn" type="button" onclick="goTo('notifications')" aria-label="Notifications">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span class="bell-badge"></span>
+                </button>
+              </div>
+            </div>
+          </header>
+          <div class="content">
+            <div class="card">
+              <p class="section-kicker">INSTALLATION CONFIRMATION</p>
+              <p style="font-size:18px;font-weight:700;">#EV-0249 · Faridah Hassan</p>
+              <p style="font-size:14px;color:var(--text-secondary);">Bandar Utama, PJ · 19 Jun 2026</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">Assign Installer</label>
+              <div class="month-select">
+                <span>Ahmad Razak (017-3392841)</span>
+                <span>⌄</span>
+              </div>
+            </div>
+
+            <div class="info-banner-col">
+              <p style="font-size:15px;font-weight:600;">✓ Send Firebase Push Notification</p>
+              <p style="font-size:13px;">Installer receives an instant pop-up to accept this job.</p>
+            </div>
+
+            <button class="btn-primary" type="button" onclick="triggerPushPopup('New Job Assigned (#EV-0249)', 'Faridah Hassan · Bandar Utama · Tap to accept job.', 'notifications')">Assign &amp; Send Push</button>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab active" type="button" onclick="goTo('admin-assign')">
+                <img src="assets/home-active.svg" alt="">
+                <span>Assign</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('admin-review')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Review</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('admin-alerts')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Alerts</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 11 · Admin · Claim & Payment Review -->
+        <section class="screen" data-screen="admin-review">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <h1 class="header-title">Claim Review</h1>
+              <div class="header-actions">
+                <span class="badge badge-green">Finance Admin</span>
+                <button class="bell-btn" type="button" onclick="goTo('notifications')" aria-label="Notifications">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                  <span class="bell-badge"></span>
+                </button>
+              </div>
+            </div>
+          </header>
+          <div class="content">
+            <div class="card">
+              <div class="summary-row">
+                <span class="summary-row-label" style="font-weight:700;">#EV-0248 · Nur Aisyah</span>
+                <span class="summary-row-val">RM440.00</span>
+              </div>
+              <p style="font-size:14px;color:var(--text-secondary);">Installer: Ahmad Razak · 18 Jun 2026</p>
+              <span class="badge badge-amber">Under review</span>
+              <div style="display:flex;gap:10px;margin-top:6px;">
+                <button class="btn-primary" type="button" style="min-height:44px;padding:10px;font-size:14px;" onclick="triggerPushPopup('Claim Approved (#EV-0248)', 'RM440.00 approved by Finance. Awaiting payment.', 'claim-history')">Approve &amp; Notify</button>
+                <button class="btn-outline" type="button" style="min-height:44px;padding:10px;font-size:14px;border-color:var(--badge-red-text);color:var(--badge-red-text);" onclick="triggerPushPopup('Action Required (#EV-0248)', 'Please re-upload a clearer material receipt.', 'photos-receipts')">Request Revision</button>
+              </div>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab" type="button" onclick="goTo('admin-assign')">
+                <img src="assets/home-inactive.svg" alt="">
+                <span>Assign</span>
+              </button>
+              <button class="nav-tab active" type="button" onclick="goTo('admin-review')">
+                <img src="assets/claims-active.svg" alt="">
+                <span>Review</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('admin-alerts')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Alerts</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 12 · Admin · Alerts -->
+        <section class="screen" data-screen="admin-alerts">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <h1 class="header-title">Admin Alerts</h1>
+              <div class="header-actions">
+                <span class="badge badge-blue">Admin</span>
+                <button class="avatar-btn" type="button" onclick="goTo('profile')" aria-label="Profile">AR</button>
+              </div>
+            </div>
+          </header>
+          <div class="content">
+            <div class="notif-item unread" onclick="goTo('admin-review')">
+              <div class="summary-row">
+                <span class="badge badge-amber">New Claim</span>
+                <span style="font-size:12px;color:var(--text-secondary);">5m ago</span>
+              </div>
+              <p style="font-size:16px;font-weight:700;">#CLM-0268 · RM440.00 submitted</p>
+              <p style="font-size:14px;color:var(--text-secondary);">Ahmad Razak · #EV-0248 · Tap to review</p>
+            </div>
+
+            <div class="notif-item" onclick="goTo('admin-assign')">
+              <div class="summary-row">
+                <span class="badge badge-green">Job Accepted</span>
+                <span style="font-size:12px;color:var(--text-secondary);">20m ago</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">#EV-0249 accepted by Ahmad Razak</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Bandar Utama, PJ · 19 Jun 2026</p>
+            </div>
+
+            <div class="notif-item" onclick="goTo('admin-review')">
+              <div class="summary-row">
+                <span class="badge badge-blue">Receipt Re-uploaded</span>
+                <span style="font-size:12px;color:var(--text-secondary);">2h ago</span>
+              </div>
+              <p style="font-size:15px;font-weight:600;">#EV-0237 · Mohd Farid updated receipt</p>
+              <p style="font-size:13px;color:var(--text-secondary);">Ready for Finance verification</p>
+            </div>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab" type="button" onclick="goTo('admin-assign')">
+                <img src="assets/home-inactive.svg" alt="">
+                <span>Assign</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('admin-review')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Review</span>
+              </button>
+              <button class="nav-tab active" type="button" onclick="goTo('admin-alerts')">
+                <img src="assets/payments-active.svg" alt="">
+                <span>Alerts</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- 13 · Profile -->
+        <section class="screen" data-screen="profile">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row">
+              <button class="back-btn" type="button" onclick="goTo('home')">
+                <img src="assets/back.svg" alt="Back">
+              </button>
+              <h1 class="header-title">Profile</h1>
+            </div>
+          </header>
+          <div class="content">
+            <div class="profile-hero">
+              <div class="profile-avatar-lg">AR</div>
+              <div style="flex:1;">
+                <p style="font-size:19px;font-weight:700;">Ahmad Razak</p>
+                <p style="font-size:13px;color:#d6eee0;">Field Installer · 017-3392841</p>
+                <p style="font-size:12px;color:#b8dfc8;margin-top:2px;">Coverage: Selangor &amp; KL</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <p class="section-kicker">PAYOUT BANK ACCOUNT</p>
+              <div class="summary-row">
+                <span class="summary-row-label" style="color:var(--text-secondary);">Bank</span>
+                <span class="summary-row-val">Maybank</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label" style="color:var(--text-secondary);">Account No.</span>
+                <span class="summary-row-val">5123 4567 8901</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label" style="color:var(--text-secondary);">Holder</span>
+                <span class="summary-row-val">Ahmad Razak</span>
+              </div>
+            </div>
+
+            <div class="card">
+              <p class="section-kicker">PREFERENCES</p>
+              <div class="summary-row">
+                <span class="summary-row-label">Firebase Push Alerts</span>
+                <span class="badge badge-green">Enabled</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">App Language</span>
+                <span class="summary-row-val">English / BM</span>
+              </div>
+            </div>
+
+            <button class="btn-outline" type="button" style="border-color:var(--badge-red-text);color:var(--badge-red-text);" onclick="goTo('login')">
+              <span>Log out</span>
+            </button>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab" type="button" onclick="goTo('home')">
+                <img src="assets/home-inactive.svg" alt="">
+                <span>Home</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('claim-history')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Claims</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('payment-history')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Payments</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Firebase Push Notification Pop-up Overlay -->
+        <div id="fcm-popup" class="fcm-popup" onclick="handleFcmPopupTap()">
+          <div class="fcm-popup-head">
+            <span>FIREBASE PUSH · AMTECH EV</span>
+            <span>NOW</span>
+          </div>
+          <div id="fcm-popup-title" class="fcm-popup-title"></div>
+          <div id="fcm-popup-body" class="fcm-popup-body"></div>
+          <div class="fcm-popup-cta">Tap to open →</div>
+        </div>
+
+        <!-- Payment Proof Modal -->
+        <div id="proof-modal" class="modal-backdrop" onclick="if(event.target===this) closeProofModal()">
+          <div class="modal-card">
+            <h3 style="font-size:18px;font-weight:700;">Payment Proof</h3>
+            <p id="modal-job" style="font-size:15px;font-weight:600;color:var(--brand-green);"></p>
+            <p id="modal-ref" style="font-size:14px;color:var(--text-secondary);"></p>
+            <div style="background:var(--bg-app);border:1px dashed var(--border-subtle);border-radius:10px;padding:24px;text-align:center;font-size:13px;color:var(--text-secondary);">
+              Bank Transfer Slip · Verified by Finance
+            </div>
+            <button class="btn-primary" type="button" onclick="closeProofModal()">Close</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js?v=20261208b"></script>
+</body>
+</html>
