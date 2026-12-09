@@ -8,6 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261208b">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
   <div class="showcase">
@@ -36,6 +38,7 @@
 
         <div class="nav-category">Account</div>
         <button class="screen-nav-btn" data-target="profile" onclick="goTo('profile')">13 · Profile</button>
+        <button class="screen-nav-btn" data-target="tracking-maps" onclick="goTo('tracking-maps')">14 · Tracking Maps</button>
       </nav>
 
       <div class="sidebar-hint">
@@ -1021,6 +1024,71 @@
           </div>
         </section>
 
+        <!-- 14 · Tracking Maps (Leaflet.js + OpenStreetMap) -->
+        <section class="screen" id="screen-tracking-maps" data-screen="tracking-maps">
+          <div class="status-bar">
+            <span class="status-time">9:41</span>
+            <img class="status-signal" src="assets/signal.svg" alt="">
+            <span class="status-battery">100%</span>
+          </div>
+          <header class="header-bar">
+            <div class="header-row" style="justify-content:space-between;width:100%;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <button class="back-btn" type="button" onclick="goTo('home')">
+                  <img src="assets/back.svg" alt="Back">
+                </button>
+                <h1 class="header-title">Job Tracking</h1>
+              </div>
+              <span style="background:#EFF6FF;color:#2563EB;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;">On The Way</span>
+            </div>
+          </header>
+          <div class="content" style="gap:14px;">
+            <div style="position:relative;height:220px;border-radius:16px;overflow:hidden;border:1px solid #E2E8F0;">
+              <div id="leaflet-map" style="width:100%;height:100%;z-index:1;"></div>
+              <div style="position:absolute;top:10px;left:10px;z-index:400;background:rgba(255,255,255,0.95);padding:4px 10px;border-radius:8px;font-size:11px;font-weight:700;color:#0F172A;border:1px solid #E2E8F0;box-shadow:0 2px 6px rgba(15,23,42,0.08);">
+                Live Route Map &bull; 3.2 km
+              </div>
+              <div style="position:absolute;bottom:10px;right:10px;z-index:400;background:rgba(15,23,42,0.9);color:#fff;padding:4px 10px;border-radius:8px;font-size:11px;font-weight:600;">
+                GPS Active &bull; ETA 8 mins
+              </div>
+            </div>
+
+            <div class="summary-card" style="padding:14px 16px;">
+              <div class="summary-row">
+                <span class="summary-row-label">Job Ref</span>
+                <span class="summary-row-val">#EV-0244 &bull; Ms. Nurul Huda</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Destination</span>
+                <span class="summary-row-val">Damansara Perdana, PJ</span>
+              </div>
+            </div>
+
+            <button class="btn-outline" type="button" onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=3.1656,101.6085', '_blank')">
+              <span>Open Navigation (Waze / Maps)</span>
+            </button>
+            <button class="btn-primary" type="button" onclick="goTo('claim-details')">
+              <span>Mark Arrived at Site</span>
+            </button>
+          </div>
+          <div class="bottom-actions">
+            <nav class="bottom-nav">
+              <button class="nav-tab active" type="button" onclick="goTo('home')">
+                <img src="assets/home-active.svg" alt="">
+                <span>Home</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('claim-history')">
+                <img src="assets/claims-inactive.svg" alt="">
+                <span>Claims</span>
+              </button>
+              <button class="nav-tab" type="button" onclick="goTo('payment-history')">
+                <img src="assets/payments-inactive.svg" alt="">
+                <span>Payments</span>
+              </button>
+            </nav>
+          </div>
+        </section>
+
         <!-- Firebase Push Notification Pop-up Overlay -->
         <div id="fcm-popup" class="fcm-popup" onclick="handleFcmPopupTap()">
           <div class="fcm-popup-head">
@@ -1050,5 +1118,33 @@
   </div>
 
   <script src="app.js?v=20261208b"></script>
+  <script>
+    (function () {
+      let mapInstance = null;
+      const origGoTo = window.goTo;
+      window.goTo = function (screenId) {
+        if (typeof origGoTo === 'function') origGoTo(screenId);
+        if (screenId === 'tracking-maps' && typeof L !== 'undefined') {
+          setTimeout(function () {
+            const el = document.getElementById('leaflet-map');
+            if (!el) return;
+            if (!mapInstance) {
+              const installer = [3.1480, 101.6150];
+              const customer = [3.1656, 101.6085];
+              mapInstance = L.map(el, { zoomControl: false, attributionControl: false }).setView([3.157, 101.612], 14);
+              L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(mapInstance);
+              const installerIcon = L.divIcon({ className: '', html: '<div style="width:16px;height:16px;border-radius:50%;background:#2563EB;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
+              const customerIcon = L.divIcon({ className: '', html: '<div style="width:18px;height:18px;border-radius:50%;background:#166534;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
+              L.marker(installer, { icon: installerIcon }).addTo(mapInstance).bindPopup('Installer (You)');
+              L.marker(customer, { icon: customerIcon }).addTo(mapInstance).bindPopup('Customer Site: Damansara Perdana').openPopup();
+              L.polyline([installer, customer], { color: '#166534', weight: 4, dashArray: '6, 6' }).addTo(mapInstance);
+            } else {
+              mapInstance.invalidateSize();
+            }
+          }, 80);
+        }
+      };
+    })();
+  </script>
 </body>
 </html>
