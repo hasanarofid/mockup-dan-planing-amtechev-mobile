@@ -1132,7 +1132,7 @@
               const installer = [3.1480, 101.6150];
               const customer = [3.1656, 101.6085];
               mapInstance = L.map(el, { zoomControl: false, attributionControl: false }).setView([3.157, 101.612], 14);
-              L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(mapInstance);
+              L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapInstance);
               const installerIcon = L.divIcon({ className: '', html: '<div style="width:16px;height:16px;border-radius:50%;background:#2563EB;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
               const customerIcon = L.divIcon({ className: '', html: '<div style="width:18px;height:18px;border-radius:50%;background:#166534;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>', iconSize: [18, 18], iconAnchor: [9, 9] });
               L.marker(installer, { icon: installerIcon }).addTo(mapInstance).bindPopup('Installer (You)');
