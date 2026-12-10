@@ -1,104 +1,104 @@
 # Amtech EV Mobile App — User Flowchart (Owner Guide)
 
-Dokumen ini menjelaskan alur penggunaan aplikasi **Amtechev Installer** untuk 3 role utama (**Installation Admin**, **Installer**, dan **Finance Admin**) dari penugasan job hingga pembayaran selesai.
+This document outlines the end-to-end workflow of the **Amtechev Installer** mobile application across all three user roles (**Installation Admin**, **Installer**, and **Finance Admin**) from job assignment to payout completion.
 
 ---
 
-## 1. Ringkasan Role & Menu Utama di Mobile
+## 1. Role Overview & Mobile Navigation
 
-| Role | Login & Auto-Route | Fungsi Utama di Mobile |
+| Role | Default Screen & Tabs | Core Responsibilities in Mobile App |
 |---|---|---|
-| **Installation Admin** | Tab **Operations** (`admin-assign`) & **Alerts** | Melihat daftar job, assign/reassign installer, kirim push notifikasi, cek foto bukti pemasangan, dan **Verify / Request Revision** job. |
-| **Installer** | Tab **Home**, **Claims**, **Payments** | Terima push notifikasi job, lihat detail job & tracking maps, upload **Proof of Work**, submit claim 4 langkah, pantau status claim & lihat bukti bayar. |
-| **Finance Admin** | Tab **Claim Review** (`admin-review`) & **Alerts** | Cek rincian claim & receipt, **Approve / Request Revision**, serta **Record Payment** + upload bukti transfer. |
+| **Installation Admin** | **Operations** (`admin-assign`) & **Alerts** | View installation jobs, assign/reassign installers, send push notifications, inspect site photos, and **Verify / Request Revision** for completed jobs. |
+| **Installer** | **Home**, **Claims**, **Payments** | Receive job push notifications, view job details & tracking maps, upload **Proof of Work**, submit 4-step claims, track claim status, and view payment proof. |
+| **Finance Admin** | **Claim Review** (`admin-review`) & **Alerts** | Inspect claim breakdown & receipts, **Approve / Request Revision**, and **Record Payment** with transfer proof upload. |
 
 ---
 
-## 2. Flowchart Alur Lengkap (End-to-End)
+## 2. End-to-End Flowchart
 
 ```mermaid
 flowchart TD
-    Start(["Buka Aplikasi Amtechev Installer"]) --> Login["Login dengan Email atau No. Telefon"]
-    Login --> RoleCheck{"Cek Role Akun"}
+    Start(["Open Amtechev Installer App"]) --> Login["Log In with Email or Phone Number"]
+    Login --> RoleCheck{"Check User Role"}
 
     %% ================= INSTALLATION ADMIN: ASSIGN =================
-    RoleCheck -->|"Installation Admin"| AdminOps["Buka Tab Operations"]
-    AdminOps --> FilterPending["Pilih Job Status: Pending"]
-    FilterPending --> AssignAction["Klik Assign Installer & Pilih Teknisi"]
-    AssignAction --> PushAssign["Sistem Kirim Push FCM ke Installer"]
+    RoleCheck -->|"Installation Admin"| AdminOps["Open Operations Tab"]
+    AdminOps --> FilterPending["Filter Jobs: Pending"]
+    FilterPending --> AssignAction["Tap Assign Installer & Select Technician"]
+    AssignAction --> PushAssign["System Sends FCM Push Notification to Installer"]
 
-    %% ================= INSTALLER: KERJA & UPLOAD EVIDENCE =================
-    RoleCheck -->|"Installer"| InstNotif["Terima Push Notifikasi Job Baru"]
+    %% ================= INSTALLER: WORK & UPLOAD EVIDENCE =================
+    RoleCheck -->|"Installer"| InstNotif["Receive New Job Push Notification"]
     PushAssign --> InstNotif
-    InstNotif --> JobDetail["Buka Job Details"]
-    JobDetail --> TrackingMaps["Buka Tracking Maps & Tandai Arrived (Opsional)"]
-    TrackingMaps --> UploadWork["Upload Proof of Work: Foto Instalasi (Camera/Gallery)"]
+    InstNotif --> JobDetail["Open Job Details"]
+    JobDetail --> TrackingMaps["Open Tracking Maps & Mark Arrived (Optional)"]
+    TrackingMaps --> UploadWork["Upload Proof of Work: Site Photos (Camera/Gallery)"]
     JobDetail --> UploadWork
 
     %% ================= INSTALLATION ADMIN: VERIFY =================
-    UploadWork --> AdminVerifyOpen["Installation Admin Buka Tab Operations"]
-    AdminVerifyOpen --> CheckPhotos["Klik Verify Job & Periksa Foto Bukti"]
-    CheckPhotos --> VerifyDecision{"Foto Lengkap & Sesuai?"}
-    VerifyDecision -->|"Belum / Perlu Perbaikan"| ReqRevJob["Klik Request Revision + Catatan"]
-    ReqRevJob --> PushRevJob["Push FCM Revisi ke Installer"]
+    UploadWork --> AdminVerifyOpen["Installation Admin Opens Operations Tab"]
+    AdminVerifyOpen --> CheckPhotos["Tap Verify Job & Inspect Site Photos"]
+    CheckPhotos --> VerifyDecision{"Photos Complete & Valid?"}
+    VerifyDecision -->|"No / Needs Fixes"| ReqRevJob["Tap Request Revision + Add Notes"]
+    ReqRevJob --> PushRevJob["Send Revision FCM Push to Installer"]
     PushRevJob --> UploadWork
-    VerifyDecision -->|"Sesuai (Minimal 1 Foto)"| VerifyJob["Klik Verify Job (Status: Verified)"]
-    VerifyJob --> PushVerified["Push FCM Job Verified ke Installer"]
+    VerifyDecision -->|"Yes (At Least 1 Photo)"| VerifyJob["Tap Verify Job (Status: Verified)"]
+    VerifyJob --> PushVerified["Send Job Verified FCM Push to Installer"]
 
     %% ================= INSTALLER: SUBMIT CLAIM =================
-    PushVerified --> StartClaim["Installer Buka Home -> Submit a New Claim"]
+    PushVerified --> StartClaim["Installer Opens Home -> Submit a New Claim"]
     StartClaim --> Step1["Step 1: Select Verified Job"]
     Step1 --> Step2["Step 2: Claim Details & Lalamove Transport Rate"]
     Step2 --> Step3["Step 3: Photos & Material Receipts"]
     Step3 --> Step4["Step 4: Review & Submit Claim"]
-    Step4 --> ClaimSubmitted["Status Claim: Submitted / Under Review"]
+    Step4 --> ClaimSubmitted["Claim Status: Submitted / Under Review"]
 
     %% ================= FINANCE ADMIN: REVIEW & PAY =================
-    RoleCheck -->|"Finance Admin"| FinReview["Buka Tab Claim Review"]
+    RoleCheck -->|"Finance Admin"| FinReview["Open Claim Review Tab"]
     ClaimSubmitted --> FinReview
-    FinReview --> InspectClaim["Klik Inspect Details: Cek Item, Foto & Receipt"]
+    FinReview --> InspectClaim["Tap Inspect Details: Check Items, Photos & Receipts"]
     InspectClaim --> FinDecision{"Claim Valid?"}
-    FinDecision -->|"Tidak / Receipt Kurang Jelas"| RejectClaim["Klik Request Revision + Alasan"]
-    RejectClaim --> PushRejected["Push FCM Action Required ke Installer"]
-    FinDecision -->|"Valid"| ApproveClaim["Klik Approve & Notify"]
-    ApproveClaim --> PushApproved["Push FCM Claim Approved ke Installer"]
+    FinDecision -->|"No / Unclear Receipt"| RejectClaim["Tap Request Revision + Enter Reason"]
+    RejectClaim --> PushRejected["Send Action Required FCM Push to Installer"]
+    FinDecision -->|"Valid"| ApproveClaim["Tap Approve & Notify"]
+    ApproveClaim --> PushApproved["Send Claim Approved FCM Push to Installer"]
 
-    PushApproved --> RecordPay["Finance Klik Record Payment"]
-    RecordPay --> UploadTransfer["Input Payment Reference + Foto Bukti Transfer"]
-    UploadTransfer --> ConfirmPaid["Klik Confirm & Mark Paid"]
-    ConfirmPaid --> PushPaid["Push FCM Payment Received ke Installer"]
+    PushApproved --> RecordPay["Finance Taps Record Payment"]
+    RecordPay --> UploadTransfer["Enter Payment Reference + Upload Transfer Proof"]
+    UploadTransfer --> ConfirmPaid["Tap Confirm & Mark Paid"]
+    ConfirmPaid --> PushPaid["Send Payment Received FCM Push to Installer"]
 
     %% ================= INSTALLER: PAYMENT HISTORY =================
-    PushPaid --> InstPayment["Installer Buka Tab Payments"]
-    InstPayment --> ViewProof["Klik View Payment Proof untuk Lihat Bukti Transfer"]
-    ViewProof --> Done(["Selesai (Status: Paid)"])
+    PushPaid --> InstPayment["Installer Opens Payments Tab"]
+    InstPayment --> ViewProof["Tap View Payment Proof to Inspect Transfer Receipt"]
+    ViewProof --> Done(["Completed (Status: Paid)"])
 ```
 
 ---
 
-## 3. Panduan Singkat Langkah Per Role
+## 3. Quick Step-by-Step Guide by Role
 
 ### A. Installation Admin (`ops@amtechev.com`)
-1. Login di aplikasi mobile → otomatis masuk ke tab **Operations**.
-2. Filter **Pending** → pilih job → klik **Assign Installer** → pilih teknisi → klik **Assign & Send Push**.
-3. Setelah installer upload foto pemasangan, cek tab **Alerts** atau tab **Operations** → klik **Verify Job**.
-4. Periksa foto hasil kerja:
-   - Jika sudah sesuai → klik **Verify Job** (job langsung siap di-claim oleh installer).
-   - Jika kurang sesuai → klik **Request Revision** dan tulis instruksi perbaikan.
+1. Log in to the mobile app — you are routed directly to the **Operations** tab.
+2. Filter by **Pending** → select a job → tap **Assign Installer** → choose a technician → tap **Assign & Send Push**.
+3. Once the installer uploads installation photos, check **Alerts** or **Operations** → tap **Verify Job**.
+4. Review the uploaded site photos:
+   - If complete → tap **Verify Job** (the job becomes eligible for claim submission).
+   - If incomplete → tap **Request Revision** and enter clear instructions.
 
 ### B. Installer (`installer@amtechev.com`)
-1. Terima notifikasi **New Job Assigned** → buka **Job Details**.
-2. Gunakan **Open Tracking Maps** untuk navigasi dan menandai status tiba di lokasi (*Arrived*).
-3. Di halaman **Job Details**, upload minimal 1 foto pemasangan pada bagian **Proof of work (Installation photos)** lewat **Camera** atau **Gallery**.
-4. Setelah Installation Admin melakukan verifikasi (**Job Verified**), buka tab **Home** → **Submit a new claim**:
-   - **Step 1:** Pilih job yang sudah **Verified**.
-   - **Step 2:** Isi detail biaya (Basic RM250 otomatis, transport bisa pakai estimasi **Lalamove Rate**, material, dan extra work).
-   - **Step 3:** Lengkapi foto kerja & struk pembelian material (*receipt*).
-   - **Step 4:** Periksa ringkasan dan klik **Submit claim**.
-5. Pantau progres di tab **Claims** dan lihat bukti transfer di tab **Payments → View payment proof** setelah dibayar Finance.
+1. Receive the **New Job Assigned** notification → open **Job Details**.
+2. Use **Open Tracking Maps** for navigation and to mark arrival (*Arrived*) on site.
+3. On **Job Details**, upload at least 1 installation photo under **Proof of work (Installation photos)** using **Camera** or **Gallery**.
+4. After Installation Admin verifies the job (**Job Verified**), go to **Home** → **Submit a new claim**:
+   - **Step 1:** Select the **Verified** job.
+   - **Step 2:** Fill in claim details (Basic RM250 is pre-filled; transport supports **Lalamove Rate** estimate, plus material & extra work).
+   - **Step 3:** Attach work photos and material purchase receipts.
+   - **Step 4:** Review the summary and tap **Submit claim**.
+5. Track approval progress in the **Claims** tab and view transfer receipts in **Payments → View payment proof** once paid.
 
 ### C. Finance Admin (`finance@amtechev.com`)
-1. Login di aplikasi mobile → otomatis masuk ke tab **Claim Review**.
-2. Pilih claim berstatus **Submitted / Under Review** → klik **Inspect Details** untuk cek rincian biaya, foto instalasi, dan struk material.
-3. Klik **Approve & Notify** (atau **Request Revision** jika ada data yang harus diperbaiki).
-4. Untuk claim berstatus **Approved**, klik **Record Payment** → masukkan nomor referensi transfer dan lampirkan foto bukti transfer → klik **Confirm & Mark Paid**.
+1. Log in to the mobile app — you are routed directly to the **Claim Review** tab.
+2. Select a **Submitted / Under Review** claim → tap **Inspect Details** to review itemized costs, site photos, and receipts.
+3. Tap **Approve & Notify** (or **Request Revision** if corrections are needed).
+4. For **Approved** claims, tap **Record Payment** → enter the payment reference number and attach the transfer proof photo → tap **Confirm & Mark Paid**.
