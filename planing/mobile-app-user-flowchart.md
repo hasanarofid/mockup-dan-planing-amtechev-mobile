@@ -6,11 +6,23 @@ This document outlines the end-to-end workflow of the **Amtechev Installer** mob
 
 ## 1. Role Overview & Mobile Navigation
 
-| Role | Default Screen & Tabs | Core Responsibilities in Mobile App |
-|---|---|---|
-| **Installation Admin** | **Operations** (`admin-assign`) & **Alerts** | View installation jobs, assign/reassign installers, send push notifications, inspect site photos, and **Verify / Request Revision** for completed jobs. |
-| **Installer** | **Home**, **Claims**, **Payments** | Receive job push notifications, view job details & tracking maps, upload **Proof of Work**, submit 4-step claims, track claim status, and view payment proof. |
-| **Finance Admin** | **Claim Review** (`admin-review`) & **Alerts** | Inspect claim breakdown & receipts, **Approve / Request Revision**, and **Record Payment** with transfer proof upload. |
+| Role                   | Default Screen & Tabs                          | Core Responsibilities in Mobile App                                                                                                                           |
+| ---------------------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Installation Admin** | **Operations** (`admin-assign`) & **Alerts**   | View installation jobs, assign/reassign installers, send push notifications, inspect site photos, and **Verify / Request Revision** for completed jobs.       |
+| **Installer**          | **Home**, **Claims**, **Payments**             | Receive job push notifications, view job details & tracking maps, upload **Proof of Work**, submit 4-step claims, track claim status, and view payment proof. |
+| **Finance Admin**      | **Claim Review** (`admin-review`) & **Alerts** | Inspect claim breakdown & receipts, **Approve / Request Revision**, and **Record Payment** with transfer proof upload.                                        |
+
+### Testing Login Credentials
+
+> **Password for all testing accounts:** `Amtech2026!`  
+> *(You can log in using either **Email** or **Phone Number**.)*
+
+| Role | Name | Email | Phone Number |
+|---|---|---|---|
+| **Installation Admin** | Farah Nadia (Installation Admin) | `ops@amtechev.com` | `012-8891023` |
+| **Installer** | Ahmad Razak | `installer@amtechev.com` | `017-3392841` |
+| **Installer** | Daniel Hakim | `installer2@amtechev.com` | `019-6620184` |
+| **Finance Admin** | Nurul Aina (Finance Admin) | `finance@amtechev.com` | `012-7745190` |
 
 ---
 
@@ -79,6 +91,7 @@ flowchart TD
 ## 3. Quick Step-by-Step Guide by Role
 
 ### A. Installation Admin (`ops@amtechev.com`)
+
 1. Log in to the mobile app — you are routed directly to the **Operations** tab.
 2. Filter by **Pending** → select a job → tap **Assign Installer** → choose a technician → tap **Assign & Send Push**.
 3. Once the installer uploads installation photos, check **Alerts** or **Operations** → tap **Verify Job**.
@@ -87,8 +100,9 @@ flowchart TD
    - If incomplete → tap **Request Revision** and enter clear instructions.
 
 ### B. Installer (`installer@amtechev.com`)
+
 1. Receive the **New Job Assigned** notification → open **Job Details**.
-2. Use **Open Tracking Maps** for navigation and to mark arrival (*Arrived*) on site.
+2. Use **Open Tracking Maps** for navigation and to mark arrival (_Arrived_) on site.
 3. On **Job Details**, upload at least 1 installation photo under **Proof of work (Installation photos)** using **Camera** or **Gallery**.
 4. After Installation Admin verifies the job (**Job Verified**), go to **Home** → **Submit a new claim**:
    - **Step 1:** Select the **Verified** job.
@@ -98,6 +112,7 @@ flowchart TD
 5. Track approval progress in the **Claims** tab and view transfer receipts in **Payments → View payment proof** once paid.
 
 ### C. Finance Admin (`finance@amtechev.com`)
+
 1. Log in to the mobile app — you are routed directly to the **Claim Review** tab.
 2. Select a **Submitted / Under Review** claim → tap **Inspect Details** to review itemized costs, site photos, and receipts.
 3. Tap **Approve & Notify** (or **Request Revision** if corrections are needed).
