@@ -128,12 +128,105 @@ Jika di bagian `CN=...` tertulis `Amtech EV` (bukan `Android Debug`), maka file 
 
 ---
 
-## 8. Checklist Upload ke Google Play Console
+## 8. Panduan Upload ke Google Play Console (Akun Owner vs Akun Developer)
 
-1. **App Access (Review Credentials):** Masukkan akun demo (`installer@amtechev.com` / `Amtech2026!`) di menu *App content → App access* agar tim reviewer Google bisa login dan mengetes aplikasi.
-2. **Data Safety:** Deklarasikan data yang dikumpulkan aplikasi:
-   - *Location (Approximate & Precise)* → untuk fitur Tracking Maps & tanda `Arrived`.
-   - *Photos* → untuk upload foto bukti instalasi & struk material.
-   - *Name, Email, Phone* → untuk autentikasi akun & profil payout.
-3. **Permissions:** Izin `RECORD_AUDIO` dan `SYSTEM_ALERT_WINDOW` sudah diblokir di `app.json` & `AndroidManifest.xml`, serta `allowBackup="false"` & `usesCleartextTraffic="false"` sudah aktif.
-4. **Privacy Policy URL:** Siapkan halaman Privacy Policy aktif di website `https://amtechev.com/privacy-policy` (wajib untuk semua aplikasi yang meminta izin Kamera & Lokasi).
+Buka **[Google Play Console](https://play.google.com/console)**.
+
+### A. Persiapan Akses Akun
+
+#### Opsi 1: Menggunakan Akun Owner (Pemilik Akun Play Console)
+- Owner login langsung menggunakan akun Google utama yang terdaftar di Google Play Console.
+- Owner memiliki akses penuh untuk membuat aplikasi baru (*Create app*), mengatur **Play App Signing**, mengisi form legal/pembayaran, hingga submit ke Production.
+
+#### Opsi 2: Menggunakan Akun Developer (Tim / Programmer yang Diundang)
+Jika upload dilakukan oleh developer menggunakan akun Google terpisah:
+1. **Owner** login ke Play Console → buka menu **Users and permissions** (di sidebar kiri).
+2. Klik **Invite new users** → masukkan email Google Developer.
+3. Pada bagian **App permissions** (atau **Account permissions**), centang izin berikut:
+   - **Admin (all permissions)** *(paling praktis untuk tim internal)*, **ATAU** minimal:
+     - *View app information and download bulk reports*
+     - *Manage testing tracks and edit tester lists*
+     - *Release to production, exclude devices, and use Play App Signing*
+     - *Manage store presence*
+4. Klik **Invite user** → Developer buka email undangan dan klik **Accept invitation**.
+5. Setelah diterima, Developer bisa login ke Play Console dan melihat akun/aplikasi milik Owner.
+
+> **Catatan Penting Jenis Akun Play Console:**
+> - **Akun Organization (Perusahaan / D-U-N-S):** Bisa langsung rilis ke **Production** setelah lolos review Google.
+> - **Akun Personal Baru (didaftarkan setelah Nov 2023):** Google mewajibkan **Closed Testing** terlebih dahulu (minimal 12–20 tester opt-in selama 14 hari berturut-turut) sebelum tombol **Production** terbuka.
+
+---
+
+### B. Step 1 — Buat Aplikasi Baru (*Create App*)
+1. Di halaman utama Play Console, klik **Create app**.
+2. Isi detail awal:
+   - **App name:** `Amtechev Installer`
+   - **Default language:** `English (United States)` *(atau `Malay`)*
+   - **App or game:** `App`
+   - **Free or paid:** `Free`
+3. Centang deklarasi *Developer Program Policies* & *US export laws* → klik **Create app**.
+
+---
+
+### C. Step 2 — Lengkapi Menu *App Content* (Wajib Sebelum Rilis)
+Buka menu **Policy and programmes → App content** dan isi seluruh bagian berikut:
+
+1. **Privacy Policy:**
+   - Masukkan URL aktif: `https://amtechev.com/privacy-policy` *(wajib ada karena aplikasi memakai izin Kamera & Lokasi)*.
+2. **App Access (Kredensial Testing untuk Reviewer Google):**
+   - Pilih **All or some functionality in my app is restricted**.
+   - Klik **Add instructions** dan isi:
+     - **Name:** `Installer Demo Account`
+     - **Username / Email:** `installer@amtechev.com`
+     - **Password:** `Amtech2026!`
+     - **Instructions:** `Log in as an installer to view assigned jobs, upload proof of work photos, and check claim/payment status.`
+3. **Ads:**
+   - Pilih **No, my app does not contain ads**.
+4. **Content Rating (IARC):**
+   - Isi kuesioner kategori **Utility / Productivity / Business** (semua pertanyaan kekerasan/konten dewasa = **No**) → klik **Save → Submit**.
+5. **Target Audience:**
+   - Pilih usia **18 and over** (aplikasi khusus teknisi/karyawan internal).
+6. **Data Safety:**
+   - Centang **Yes** untuk pengumpulan data dan deklarasikan:
+     - **Location** (*Approximate & Precise location*) → *App functionality* (Tracking Maps & tanda `Arrived`).
+     - **Photos and videos** (*Photos*) → *App functionality* (Upload bukti instalasi & struk material).
+     - **Personal info** (*Name, Email address, Phone number*) → *Account management & App functionality*.
+     - **Device or other IDs** (*FCM Push Token*) → *App functionality* (Notifikasi job & status claim).
+   - Pastikan **Data is encrypted in transit (HTTPS)** dipilih **Yes**.
+7. **Government Apps / Financial Features:**
+   - Untuk *Government apps*: pilih **No**.
+   - Untuk *Financial features*: jelaskan bahwa aplikasi hanya mencatat *internal technician expense claims* (tidak ada pinjaman/pembayaran konsumen).
+
+---
+
+### D. Step 3 — Lengkapi *Store Listing* (Tampilan Toko)
+Buka **Grow users → Store presence → Main store listing** dan siapkan aset berikut:
+- **App icon:** `512 × 512 px` (PNG, maks 1 MB) — gunakan logo Amtech EV.
+- **Feature graphic:** `1024 × 500 px` (JPG/PNG).
+- **Phone screenshots:** Minimal **2 screenshot** (resolusi min 320 px, disarankan 1080 × 1920 px) menampilkan halaman Home, Job Details/Maps, dan Claim History.
+- **Short description** (maks 80 karakter) & **Full description** (jelaskan fungsi aplikasi teknisi Amtech EV).
+
+---
+
+### E. Step 4 — Upload File `.aab` & Aktifkan Play App Signing
+1. Pilih track rilis di sidebar:
+   - **Testing → Internal testing** *(disarankan untuk tes pertama kali ke tim internal — link langsung aktif dalam hitungan menit tanpa review lama)*, **atau**
+   - **Release → Production** *(untuk distribusi penuh ke semua teknisi)*.
+2. Klik **Create new release**.
+3. Pada bagian **App integrity / Play App Signing**:
+   - Klik **Choose signing key** → pilih **Use Google-generated key** *(direkomendasikan)*.
+   - Dengan ini, `.keystore` lokal Anda berfungsi sebagai **Upload Key** dan Google menjaga **App Signing Key** secara aman.
+4. Pada bagian **App bundles**, klik **Upload** dan pilih file:
+   ```text
+   amtechevmobile/android/app/build/outputs/bundle/release/app-release.aab
+   ```
+5. Isi **Release name** (misal `1.0.0 (1)`) dan **Release notes** (misal `Initial release for Amtech EV Installer & Operations`).
+6. Klik **Save → Next**.
+7. Jika tidak ada error (hanya warning hijau/kuning opsional bisa diabaikan), klik **Go to Publishing overview → Send changes for review**.
+
+---
+
+### F. Ringkasan Checklist Teknis Keamanan (Sudah Diterapkan di Repo)
+- Izin `RECORD_AUDIO` dan `SYSTEM_ALERT_WINDOW` sudah diblokir di `app.json` & `AndroidManifest.xml`.
+- `android:allowBackup="false"` dan `android:usesCleartextTraffic="false"` sudah aktif.
+- R8 minification & resource shrinking aktif untuk build release.
