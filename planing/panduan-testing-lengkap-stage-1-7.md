@@ -139,3 +139,17 @@ File APK hasil build: `amtechevmobile/android/app/build/outputs/apk/release/app-
    Pastikan 11/11 unit test **PASS** dan **0 ESLint errors**.
 3. **Website Reports (`GET /api/v1/admin/reports` & Dashboard Admin)**:
    - Cek total instalasi selesai, total klaim labour/material/mileage, serta **Job Audit Logs** yang mencatat jejak lengkap dari Check-in → Site Inspection → Completion → Auto-Claim → Finance Approval → Payment.
+
+---
+
+### Bonus / Tambahan: Testing Notifikasi Mobile Warranty (`Master Admin` & `Installation Admin`)
+1. **Login di HP sebagai `admin@amtechev.com` atau `ops@amtechev.com`** (pastikan sudah logout dari akun lain terlebih dahulu).
+2. **Submit Form Warranty di Website (`https://amtechev.com`)**:
+   - Buka halaman **Product Warranty Registration** (atau **Call for Inspection**) sebagai customer dan submit form beserta upload struk/foto.
+   - *Hasil yang diharapkan:*
+     - Email konfirmasi terkirim via SMTP Brevo (`hello@amtechev.com`).
+     - HP yang login sebagai `admin` / `ops` langsung menerima push notification **New Warranty Registration** (atau **New Warranty Inspection Request**).
+3. **Verifikasi via Tab `Alerts` Mobile**:
+   - Tap push banner atau buka tab **Alerts** → tap item ber-badge **`WARRANTY REG`** atau **`WARRANTY INSP`**.
+   - Periksa detail customer, model charger, serial number, dan preview foto/PDF struk.
+   - Pilih status baru (misal `Verified` / `Scheduled`), isi catatan opsional, lalu tekan **Save & Notify Customer** → status ter-update dan email notifikasi status otomatis terkirim ke customer.
