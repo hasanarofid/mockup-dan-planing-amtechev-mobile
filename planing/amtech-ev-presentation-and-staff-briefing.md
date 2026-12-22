@@ -1,154 +1,156 @@
 # Amtech EV Operations Platform — Presentation Deck & Full Briefing
 
-Dokumen ini disiapkan untuk **Owner / Management Amtech EV** sebagai materi presentasi resmi kepada **Installer, Staff Operasional, Finance, maupun Investor**, lengkap dengan **daftar slide**, **naskah briefing per divisi**, serta **rekomendasi tool gratis** untuk mengubah screenshot asli aplikasi menjadi slide profesional (bebas *AI slop*).
+This document is prepared for **Amtech EV Management & Ownership** as an official presentation deck and operational briefing for **Installers, Operations Staff, Finance, and Investors**, complete with **12 ready-to-use slides**, **role-based briefing scripts**, and **recommended free visual tools** to showcase real application screenshots without generic *AI slop*.
 
 ---
 
-## BAGIAN 1: MATERI SLIDE PRESENTASI (12 SLIDE SIAP PAKAI)
+## PART 1: PRESENTATION SLIDE DECK (12 SLIDES)
 
-> **Tips Penggunaan:** Anda dapat meng-copy teks per slide ke **Gamma.app**, **Canva**, atau **Google Slides**, lalu menyisipkan **screenshot asli** dari HP & Website Admin di slot `[Visual: ...]` yang sudah ditandai.
+> **How to Use:** Copy each slide's content into **Gamma.app**, **Canva**, or **Google Slides**, and replace the `[Visual: ...]` placeholders with **real screenshots** from your mobile app and web admin portal.
 
 ### Slide 1 — Cover: The New Amtech EV Operating System
-- **Judul:** **AMTECH EV — Centralised Field Operations & Financial Platform**
-- **Subjudul:** *One Job ID. From Site Inspection to Final Payment.*
-- **Poin Utama:**
-  - Terintegrasi penuh: **Website Admin (`amtechev.com`) + Aplikasi Mobile (`Amtech EV`)**
-  - Mendukung 4 Role: **Master Admin (Owner), Installation Admin, Installer, Finance Admin**
-- `[Visual: Mockup 2 layar HP (Executive Dashboard + Job Details) menggunakan Shots.so]`
+- **Title:** **AMTECH EV — Centralised Field Operations & Financial Platform**
+- **Subtitle:** *One Job ID. From Site Inspection to Final Payment.*
+- **Key Highlights:**
+  - Fully integrated: **Web Admin Portal (`amtechev.com`) + Mobile Application (`Amtech EV`)**
+  - Role-based ecosystem: **Master Admin (Owner), Installation Admin, Installer, Finance Admin**
+- `[Visual: Dual mobile screen mockup (Executive Dashboard + Job Details) framed with Shots.so]`
 
 ### Slide 2 — Why We Upgraded: Before vs. After
-- **Masalah Sebelumnya (Before):**
-  - Data inspeksi, foto lapangan, dan klaim terpisah-pisah.
-  - Risiko duplikasi input kuantitas kabel/material & selisih perhitungan klaim.
-  - Sulit memantau posisi klaim tertunda, performa installer, dan rekomendasi TNB secara real-time.
-- **Solusi Sekarang (After):**
-  - **Single Source of Truth:** 1 Job ID dari penugasan hingga bukti transfer.
-  - **Same-Day Workflow:** Inspeksi & instalasi di hari yang sama tanpa proses aktivasi ulang yang berbelit.
-  - **Zero Manual Math:** Klaim dihitung otomatis dari *Completion Report* dengan tarif terkunci.
-- `[Visual: Tabel perbandingan 2 kolom sederhana]`
+- **Previous Challenges (Before):**
+  - Disconnected site inspection records, field photos, and installer claims.
+  - Risk of manual data re-entry, quantity mismatches, and claim calculation errors.
+  - Limited real-time visibility into pending claims, installer productivity, and TNB upgrade findings.
+- **Upgraded Platform (After):**
+  - **Single Source of Truth:** One permanent **Job ID** from assignment to payment proof.
+  - **Same-Day Workflow:** Seamless site inspection and installation on the same day without duplicate scheduling.
+  - **Zero Manual Math:** Claims are auto-calculated from actual **Completion Report** quantities using locked rate snapshots.
+- `[Visual: Clean 2-column Before vs. After comparison table]`
 
 ### Slide 3 — Platform Architecture & Role Access Control
-- **4 Role dengan Tanggung Jawab Terpisah (Separation of Duties):**
-  1. **Master Admin / Owner:** Executive Reports, Rate Management, Base Location, User & Audit Control.
+- **Strict Separation of Duties Across 4 Roles:**
+  1. **Master Admin / Owner:** Executive Reports, Rate Management, Installer Base Locations, Full Audit Oversight.
   2. **Installation Admin:** Job Assignment, Site Inspection Review, Technical Verification, Warranty Alerts.
-  3. **Installer:** Check-in, Site Inspection, Completion Report, EV Config, Auto-Claim & Material Receipts.
+  3. **Installer:** Check-In, Site Inspection, Completion Report, EV Config, Auto-Claim & Material Receipts.
   4. **Finance Admin:** Claim & Receipt Audit, Per-Item Approval/Rejection, Authorised Deductions, Payment Proof.
-- `[Visual: Diagram 4 kotak role terhubung ke 1 pusat "Job ID"]`
+- `[Visual: 4-role architecture diagram connected to a single central Job ID]`
 
 ### Slide 4 — Daily Field Workflow (Same-Day Ready)
-- **Alur Harian Installer di Lapangan:**
-  1. **Assigned:** Admin menugaskan job → HP Installer berbunyi (Push Notification).
-  2. **Check-In:** Installer tiba di lokasi → tekan **Check In** (tanggal & jam otomatis tercatat).
-  3. **Site Inspection:** Catat supply (Single/Three Phase), voltase, TNB, grounding (opsional), + **Video Cable Routing (Wajib)**.
-  4. **Same-Day Installation:** Jika tapak layak, langsung lanjut pemasangan tanpa menunggu jadwal kedua.
-  5. **Completion & EV Config:** Input kuantitas aktual + Serial Number Wallbox + hasil tes pengecasan.
-  6. **Auto-Claim:** 1 klik untuk generate klaim otomatis & kirim ke Finance.
-- `[Visual: Screenshot layar Job Details + Site Inspection di HP]`
+- **End-to-End Field Execution:**
+  1. **Assigned:** Admin assigns a job → Installer receives an instant push notification.
+  2. **Check-In:** Installer arrives on-site and taps **Check In** (date and time logged automatically).
+  3. **Site Inspection:** Record supply type (Single/Three Phase), voltage readings, TNB & Fuse, optional grounding, and **Mandatory Cable Routing Video**.
+  4. **Same-Day Installation:** If the site is suitable, proceed directly with installation on the same day.
+  5. **Completion & EV Config:** Record actual installed quantities, Wallbox Serial Number, and charging test results.
+  6. **Auto-Claim:** One tap to generate and submit the claim to Finance.
+- `[Visual: Mobile screenshots of Job Details & Site Inspection]`
 
 ### Slide 5 — Engineering & Safety Standards (Site Inspection)
-- **Kontrol Teknis yang Terstruktur:**
-  - **Dynamic Electrical Form:** Kolom voltase otomatis menyesuaikan **Single Phase** vs **Three Phase**.
-  - **TNB & Main Fuse Governance:** Opsi **`UNABLE TO VERIFY`** jika fuse tersegel/tidak bisa diakses — installer dilarang menebak atau memodifikasi aset TNB.
-  - **Conditional Earthing:** Pemeriksaan grounding hanya diisi jika relevan di lokasi; membedakan *Earth Resistance* vs *Earth Continuity*.
-  - **Mandatory Cable Routing Video:** Video rute kabel dari DB hingga lokasi Wallbox mengurangi kebutuhan kunjungan ulang.
-- `[Visual: Screenshot form Site Inspection + Upload Video Progress]`
+- **Structured Technical Governance:**
+  - **Dynamic Electrical Form:** Voltage fields adapt automatically to **Single Phase** vs. **Three Phase**.
+  - **TNB & Main Fuse Compliance:** Includes **`UNABLE TO VERIFY`** when the fuse is sealed or inaccessible — installers never guess ratings or alter TNB-owned equipment.
+  - **Conditional Earthing Inspection:** Completed only when applicable; clearly distinguishes *Earth Resistance* from *Earth Continuity*.
+  - **Mandatory Cable Routing Video:** Full walkthrough from DB to Wallbox location eliminates unnecessary repeat site visits.
+- `[Visual: Mobile screenshots of Site Inspection form & video upload progress]`
 
 ### Slide 6 — Professional Customer Inspection PDF
-- **Transparan ke Customer, Aman untuk Perusahaan:**
-  - Mendukung **English (Default)** dan **Bahasa Melayu** tanpa duplikasi data.
-  - Menampilkan detail teknis lengkap: temuan listrik, rekomendasi TNB, rute kabel, estimasi panjang kabel, foto bukti, dan link/QR video.
-  - **Zero Financial Leakage:** Upah installer, tarif klaim, mileage, dan biaya internal **tidak pernah muncul** di PDF customer.
-- `[Visual: Screenshot 1 halaman PDF Customer Report dari Website]`
+- **Clear for Customers, Secure for Business:**
+  - Supports **English (Default)** and **Bahasa Melayu** from a single technical record without duplicating data.
+  - Displays customer info, EV details, electrical assessment, TNB recommendations, proposed cable route, photos, and secure video link/QR code.
+  - **Zero Financial Leakage:** Installer wages, claim rates, mileage, and internal material costs are **never exposed** on customer-facing PDFs.
+- `[Visual: Sample page screenshot of the Customer Inspection PDF from the Web Admin]`
 
 ### Slide 7 — Completion Report & EV Charging Verification
-- **Akuntabilitas Kualitas Pemasangan:**
-  - **Actual vs. Estimate:** Klaim dihitung dari **kuantitas aktual** (*Completion Report*), bukan estimasi awal.
-  - **Simple Wallbox Tracking:** Cukup 2 field wajib (*Supplied by Amtech EV / Externally Sourced* + *Serial Number*) untuk garansi.
-  - **3-Layer Current Check:** Membedakan **Wallbox Configured Current (A)**, **Vehicle Selected Current (A)**, dan **Actual Measured Current (A)**.
-- `[Visual: Screenshot halaman Completion & EV Config]`
+- **Installation Quality & Warranty Traceability:**
+  - **Actuals Over Estimates:** Installer claims use **actual installed quantities** from the Completion Report, never initial inspection estimates.
+  - **Streamlined Wallbox Records:** Only two mandatory fields (*Supplied by Amtech EV / Externally Sourced* + *Serial Number*) for warranty tracking.
+  - **3-Layer Charging Verification:** Explicitly separates **Wallbox Configured Current (A)**, **Vehicle Selected Current (A)**, and **Actual Measured Charging Current (A)**.
+- `[Visual: Mobile screenshot of Completion & EV Charging Configuration screen]`
 
-### Slide 8 — Automatic Installer Claims & Mileage Fairness
-- **Transparan, Cepat, & Anti-Human Error:**
-  - **Tarif Standar & Custom Rate:** Basic Installation up to 5m (`RM250`), Extra Cable after 5m (`RM20/m`), Extra Hole (`RM30`), Hacking (`RM50/m`), Grounding 3 rods (`RM250`), Additional Rod (`RM30`), Enclosure (`RM50`).
-  - **Immutable Rate Snapshot:** Perubahan tarif di masa depan tidak mengubah histori klaim lama.
-  - **One-Way Road Mileage (`RM0.70/km`):** Dihitung dari rute jalan raya resmi (Base Location → Customer Address), satu arah saja, anti-duplikat.
-  - **Material Purchase Claim:** Terpisah dari upah kerja; wajib menyertakan toko, alasan beli, & foto struk.
-- `[Visual: Screenshot halaman Automatic Installer Claim di HP]`
+### Slide 8 — Automatic Installer Claims & One-Way Mileage
+- **Transparent, Fast, & Error-Free:**
+  - **Standard & Custom Rates:** Basic Installation up to 5m (`RM250`), Extra Cable after 5m (`RM20/m`), Extra Hole (`RM30`), Hacking & Conceal (`RM50/m`), Grounding 3 rods (`RM250`), Additional Rod (`RM30`), Enclosure Box (`RM50`).
+  - **Immutable Rate Snapshots:** Future rate updates never alter historical claims.
+  - **One-Way Road Mileage (`RM0.70/km`):** Calculated via road-route distance from approved Base Location to customer address (one-way only, duplicate-protected).
+  - **Material Purchase Claims:** Separate from labour; requires supplier name, reason, and receipt photo.
+- `[Visual: Mobile screenshot of Automatic Installer Claim breakdown]`
 
 ### Slide 9 — Finance Governance & Payment Proof
-- **Kontrol Keuangan Berlapis:**
-  - Finance melihat rincian **Labour / Material / Mileage** secara terpisah.
-  - **Per-Item Control:** Dapat menyetujui atau menolak item material satu per satu disertai alasan jelas.
-  - **Authorised Deduction:** Potongan resmi tercatat rapi dan langsung memperbarui total tagihan.
-  - **Payment Proof:** Upload bukti transfer + nomor referensi transaksi → status klaim berubah **Paid** dan langsung terlihat di HP Installer.
-- `[Visual: Screenshot Finance Review & Upload Payment Proof di HP]`
+- **Multi-Layer Financial Control:**
+  - Finance reviews **Labour**, **Material Purchases**, and **Mileage** separately.
+  - **Per-Item Control:** Approve or reject individual material items with mandatory rejection reasons.
+  - **Authorised Deductions:** Apply official deductions with instant total recalculation.
+  - **Payment Proof & Transparency:** Upload bank transfer proof and transaction reference → claim status updates to **Paid** and notifies the installer immediately.
+- `[Visual: Mobile screenshot of Finance Claim Review & Payment Proof modal]`
 
 ### Slide 10 — Real-Time Warranty & After-Sales Alerts
-- **Respon Cepat untuk Layanan Purna Jual:**
-  - Customer mengisi form *Product Warranty Registration* atau *Call for Inspection* di website `amtechev.com`.
-  - Email konfirmasi terkirim otomatis via SMTP + **Push Notification langsung masuk ke HP Master Admin & Installation Admin**.
-  - Admin dapat meninjau struk/foto garansi dan mengubah status (**Verified / Scheduled / Resolved**) langsung dari HP.
-- `[Visual: Screenshot Email Warranty + layar Warranty Detail di HP]`
+- **Faster Customer Support Response:**
+  - Customers submit *Product Warranty Registration* or *Call for Inspection* online at `amtechev.com`.
+  - Automated confirmation email sent via SMTP + **instant Mobile Push Notification to Master Admin & Installation Admin**.
+  - Admins can inspect receipts/photos and update status (**Verified / Scheduled / Resolved**) directly from their phone, automatically notifying the customer.
+- `[Visual: Warranty Confirmation Email + Mobile Warranty Detail screen]`
 
 ### Slide 11 — Executive Dashboard for Owner / Master Admin
-- **Kendali Bisnis di Genggaman:**
-  - Filter periode cepat (**Today · Last 7 Days · This Month · All Time**).
-  - **KPI Operasional:** Completed Jobs, Active/Pending Jobs, TNB Upgrades Needed, Pending Warranties.
-  - **Financial Exposure:** Total Claims Volume, Outstanding Payable, Breakdown Labour vs Material vs Mileage, dan Total Paid.
-  - **Installer Leaderboard & Audit Trail:** Pantau produktivitas tiap installer dan jejak aktivitas real-time.
-- `[Visual: Screenshot tab Reports (Executive Overview) di HP Master Admin]`
+- **Complete Business Visibility on Mobile:**
+  - Quick period filters: **Today · Last 7 Days · This Month · All Time**.
+  - **Operational KPIs:** Completed Jobs, Active/Pending Jobs, TNB Upgrades Required, Pending Warranties.
+  - **Financial Exposure:** Total Claims Volume, Outstanding Payable, Labour vs. Material vs. Mileage breakdown, and Total Paid.
+  - **Installer Performance & Audit Trail:** Track completed jobs per installer and recent system audit events in real time.
+- `[Visual: Mobile screenshot of Master Admin Reports (Executive Overview) tab]`
 
-### Slide 12 — Rollout & Next Steps
-- **Rencana Implementasi:**
-  1. Distribusi APK versi terbaru ke seluruh tim.
-  2. Validasi Base Location & tarif khusus masing-masing installer oleh Master Admin.
-  3. Uji coba 1 siklus penuh (*1 Full Job*) sebelum cut-off penuh sistem lama.
-  4. Evaluasi mingguan melalui Executive Reports.
-
----
-
-## BAGIAN 2: FULL BRIEFING SCRIPT (UNTUK DISAMPAIKAN KE TIM & INVESTOR)
-
-### A. Briefing untuk Installer (Bahasa Santai & Praktis)
-> *"Mulai hari ini, semua kerja lapangan kita pakai satu alur yang lebih cepat dan adil lewat aplikasi Amtech EV. Begitu dapat notifikasi job baru, sampai lokasi langsung tekan **Check In**. Isi **Site Inspection** sesuai kondisi asli—kalau Main Fuse TNB tidak bisa diakses, pilih saja **Unable to Verify**, jangan menebak. Jangan lupa rekam **1 video rute kabel** dari DB sampai titik Wallbox agar Admin paham kondisinya.*
->
-> *Kalau lokasi aman, kalian bisa **langsung pasang di hari yang sama** tanpa perlu tunggu jadwal kedua. Setelah selesai, isi **Completion Report** dengan panjang kabel dan pekerjaan yang benar-benar terpasang, catat Serial Number Wallbox, dan isi hasil tes pengecasan.*
->
-> *Enaknya sekarang, kalian **tidak perlu hitung manual lagi** untuk klaim. Tinggal tekan **Submit Auto-Claim**, semua hitungan upah dan mileage one-way (`RM0.70/km`) sudah otomatis muncul. Kalau ada beli barang tambahan di luar stok Amtech, tinggal tambahkan itemnya dan foto struknya. Status approval sampai bukti transfer dari Finance nanti bisa kalian pantau langsung di HP."*
-
-### B. Briefing untuk Installation Admin (Ops)
-> *"Tugas utama Ops adalah menjaga kualitas teknis sebelum dan sesudah pemasangan. Semua notifikasi **Site Inspection baru**, **Job siap verifikasi**, hingga **Warranty Registration / Inspection dari website** sekarang langsung masuk ke tab **Alerts** di HP.*
->
-> *Saat review inspeksi, pastikan video rute kabel jelas dan rekomendasi TNB masuk akal. Jika ada yang kurang, gunakan **Request Revision** dengan catatan yang spesifik. Untuk customer, Anda bisa generate **Customer PDF** dalam Bahasa Inggris atau Bahasa Melayu di website—sistem sudah menjamin data keuangan internal tidak akan ikut tercetak di PDF."*
-
-### C. Briefing untuk Finance Admin
-> *"Di sistem baru ini, tanggung jawab teknis dan keuangan dipisah tegas. Anda tidak perlu mengubah data teknis lapangan; fokus Anda adalah memverifikasi klaim yang sudah otomatis terbentuk dari Completion Report.*
->
-> *Di tab **Review**, Anda bisa melihat pemisahan **Labour**, **Material Purchase**, dan **One-Way Mileage**. Untuk item material yang dibeli installer, Anda bisa **Approve atau Reject per item** jika struk tidak valid, serta menambahkan **Authorised Deduction** bila ada potongan resmi. Setelah transfer dilakukan, upload **Payment Proof** dan nomor transaksi agar installer langsung menerima notifikasi **Paid**."*
-
-### D. Briefing untuk Investor / Stakeholders
-> *"Upgrade sistem Amtech EV ini mengubah operasional lapangan dari pencatatan manual menjadi **platform terukur yang siap scale-up**. Setiap pekerjaan terikat pada **satu Job ID permanen** dengan jejak audit lengkap (*audit trail*) dari check-in hingga pembayaran.*
->
-> *Dari sisi kontrol biaya, perusahaan terlindungi oleh **3 mekanisme utama**: (1) klaim upah dikunci berdasarkan kuantitas aktual lapangan dengan **rate snapshot** yang tidak bisa dimanipulasi, (2) mileage dihitung otomatis satu arah via rute jalan raya resmi (`RM0.70/km`), dan (3) pemisahan ketat antara persetujuan teknis dan persetujuan finansial. Melalui **Executive Dashboard**, manajemen dapat memantau arus kas klaim terutang (*outstanding payable*), produktivitas installer, serta konversi garansi secara real-time."*
+### Slide 12 — Rollout Plan & Next Steps
+- **Go-Live Roadmap:**
+  1. Distribute the latest Android APK build to all team members.
+  2. Configure approved Installer Base Locations and any custom installer rates in Master Admin.
+  3. Run a full end-to-end pilot on 1 live job (*Assignment → Payment*).
+  4. Conduct weekly operational & financial reviews via the Executive Dashboard.
 
 ---
 
-## BAGIAN 3: REKOMENDASI TOOL GRATIS (ANTI "AI SLOP" — PAKAI SCREENSHOT ASLI)
+## PART 2: FULL BRIEFING SCRIPTS (BY AUDIENCE)
 
-Agar presentasi terlihat seperti deck perusahaan teknologi kelas atas dan **tidak terlihat seperti gambar AI generik (*AI slop*)**, gunakan **screenshot asli** dari aplikasi HP dan Website Anda, lalu rapikan dengan tool gratis berikut:
+### A. Briefing for Installers (Field Team)
+> *"Team, starting today we are moving to a unified workflow in the Amtech EV mobile app designed to save you time on-site and make your claims faster and 100% transparent.*
+>
+> *When you receive a new job notification, open the job and tap **Check In** as soon as you arrive at the customer's site. Complete the **Site Inspection** accurately—if the TNB Main Fuse is sealed or inaccessible, simply select **Unable to Verify**; never guess a rating or touch TNB-owned equipment. Always record your **cable routing video** from the DB to the Wallbox location so Ops can verify the route without delay.*
+>
+> *If the site is ready, you can **proceed with installation on the same day** without waiting for a second booking. Once finished, submit your **Completion Report** with the actual cable length and work completed, enter the Wallbox Source and Serial Number, and record the EV charging test.*
+>
+> *Best of all, you **no longer need to calculate labour or mileage manually**. Tap **Submit Auto-Claim**, and the app automatically calculates your labour from the Completion Report plus one-way road mileage (`RM0.70/km`). If you purchased extra materials not supplied by Amtech EV, add each item with its receipt photo. You can track Finance approval and download your payment transfer proof right inside the app."*
 
-| Kebutuhan | Nama Tool (Free Tier) | Cara Pakai Singkat |
+### B. Briefing for Installation Admin (Operations)
+> *"Operations is our technical quality gatekeeper. All incoming alerts—**Jobs needing assignment**, **Site Inspections ready for review**, **Completed jobs awaiting verification**, and **Customer Warranty Registrations / Inspections**—now appear in real time under your **Alerts** tab.*
+>
+> *When reviewing a Site Inspection, verify the electrical readings, TNB assessment, and cable routing video. If anything is missing, tap **Request Revision** with clear instructions. When generating a **Customer Inspection PDF** from the website, you can choose **English** or **Bahasa Melayu**—all internal company rates and claim figures are strictly excluded from customer documents."*
+
+### C. Briefing for Finance Admin
+> *"Technical verification and financial approval are now strictly separated. You do not need to touch technical inspection data; your focus is auditing the auto-generated claims in the **Review** tab.*
+>
+> *Each claim clearly separates **Labour**, **Material Purchases**, and **One-Way Mileage**. You can **approve or reject individual material items** if a receipt is invalid, and apply **Authorised Deductions** with a recorded reason. Once payment is transferred, upload the **Payment Proof** and transaction reference—the installer will immediately see the **Paid** status and transfer receipt on their phone."*
+
+### D. Briefing for Investors & Management
+> *"This platform upgrade transforms Amtech EV's field operations into a **scalable, audit-ready operating system**. Every job is anchored to a **single permanent Job ID** with a complete audit trail from installer check-in to final payout.*
+>
+> *From a financial governance standpoint, the company is protected by **three core controls**: (1) labour claims are locked to actual installed quantities using immutable rate snapshots, (2) mileage is calculated one-way via official road routing (`RM0.70/km`), and (3) technical sign-off is strictly separated from financial payout approval. Through the **Executive Dashboard**, leadership has real-time visibility into completed volume, outstanding payables, installer productivity, and warranty activity."*
+
+---
+
+## PART 3: RECOMMENDED FREE TOOLS (NO "AI SLOP" — USE REAL SCREENSHOTS)
+
+To ensure your presentation looks like an authentic, high-trust enterprise deck rather than generic AI-generated imagery, use **real screenshots** from your mobile app and website paired with these free tools:
+
+| Purpose | Free Tool | How to Use |
 | :--- | :--- | :--- |
-| **1. Bungkus Screenshot HP biar Elegan** | **[Shots.so](https://shots.so)** / **[Previewed.app](https://previewed.app)** | Ambil screenshot asli dari HP Android Anda → upload ke Shots.so → pilih frame Android/iPhone minimalis + bayangan halus + background putih/hijau lembut (`#E6F2E9`). Hasilnya langsung terlihat profesional! |
-| **2. Bikin Slide Cepat dari Markdown** | **[Gamma.app](https://gamma.app)** *(Gratis)* | Copy Bagian 1 dokumen ini → paste ke Gamma (*"Paste in text"*) → pilih tema Clean Corporate Green/White → ganti gambar placeholder dengan screenshot hasil Shots.so. |
-| **3. Edit Desain Slide Manual / Custom** | **[Canva](https://www.canva.com)** *(Gratis)* atau **Google Slides** | Gunakan warna identitas Amtech EV: Hijau Utama `#1B6B3A`, Background `#F8FAF9`, Teks Gelap `#111827`. |
-| **4. Bikin Flowchart & Diagram Arsitektur** | **[Excalidraw](https://excalidraw.com)** atau **[Mermaid Live](https://mermaid.live)** | Export diagram sebagai **SVG/PNG transparan** agar garis dan teksnya tajam saat diproyeksikan di layar meeting. |
+| **1. Frame Mobile Screenshots Cleanly** | **[Shots.so](https://shots.so)** / **[Previewed.app](https://previewed.app)** | Take real Android screenshots → upload to Shots.so → pick a clean phone frame with soft shadow and subtle green/white background (`#E6F2E9`). |
+| **2. Build Slides Fast from Markdown** | **[Gamma.app](https://gamma.app)** *(Free Tier)* | Copy Part 1 of this file → paste into Gamma (*"Paste in text"*) → select a clean corporate theme → drop in your framed Shots.so screenshots. |
+| **3. Custom Slide Design** | **[Canva](https://www.canva.com)** *(Free Tier)* or **Google Slides** | Use Amtech EV brand colors: Primary Green `#1B6B3A`, Canvas `#F8FAF9`, Dark Text `#111827`. |
+| **4. Sharp Architecture & Flowcharts** | **[Excalidraw](https://excalidraw.com)** or **[Mermaid Live](https://mermaid.live)** | Export crisp **SVG/PNG** diagrams with transparent backgrounds for slides. |
 
-### Checklist Screenshot Asli yang Perlu Anda Ambil (Total 7 Gambar)
-1. **HP Master Admin:** Tab `Reports` (*Executive Overview* dengan KPI & Financial Summary).
-2. **HP Installer:** Halaman `Job Details` (terlihat tombol *Check In*, *Site Inspection*, *Completion*, *Submit Auto-Claim*).
-3. **HP Installer:** Form `Site Inspection` (bagian Phase / TNB *Unable to Verify*).
-4. **HP Installer:** Halaman `Automatic Installer Claim` (rincian Labour + Mileage + Material).
-5. **HP Finance:** Modal `Review Claim` + `Payment Proof`.
-6. **HP Admin:** Tab `Alerts` / halaman `Warranty Registration Detail`.
-7. **Website Admin:** 1 halaman preview **Customer Inspection PDF** (English/BM).
+### 7 Real Screenshots Checklist
+1. **Master Admin Phone:** `Reports` tab (*Executive Overview* KPIs & Financial Summary).
+2. **Installer Phone:** `Job Details` screen (*Check In*, *Site Inspection*, *Completion*, *Submit Auto-Claim*).
+3. **Installer Phone:** `Site Inspection` form (Phase selection / TNB *Unable to Verify*).
+4. **Installer Phone:** `Automatic Installer Claim` screen (Labour + One-Way Mileage + Material item).
+5. **Finance Phone:** `Review Claim` modal + `Payment Proof` viewer.
+6. **Admin Phone:** `Alerts` tab & `Warranty Registration Detail` screen.
+7. **Web Admin:** 1 sample page of the **Customer Inspection PDF** (English/BM).
