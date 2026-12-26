@@ -74,7 +74,12 @@ File APK hasil build: `amtechevmobile/android/app/build/outputs/apk/release/app-
    - Buka tab **Alerts** atau **Operations** → tap job yang baru disubmit Site Inspection-nya.
    - Tap foto bukti → pastikan gambar bisa dibuka di modal **full preview** (tidak terpotong/mati klik).
    - Test tombol **Approve Insp.** (atau **Insp. Revision** dengan catatan revisi di modal tengah).
-2. **Customer PDF (Website `https://amtechev.com/admin/installation-confirmations/{id}`)**:
+2. **Customer PDF di mobile (Operations atau Alerts → Job Detail → Site Inspection)**:
+   - Saat masih draft, tombol report tidak tersedia. Setelah submit, tekan **Customer PDF Report** dan pastikan preview bertanda internal, tanpa tombol unduh atau share.
+   - Setelah **Approve Insp.**, buka report lagi. English dipilih secara default; ganti ke **Bahasa Melayu** dan pastikan judul serta label berubah. Teks input installer tetap dalam bahasa aslinya.
+   - Di Android, tekan **Download PDF**, pilih folder yang diizinkan Android, lalu buka file. Tekan **Share PDF** dan pastikan yang terlampir file `.pdf`, bukan tautan login. Di iOS, gunakan **Save or Share PDF**.
+   - Pastikan foto inspection tampil dan tidak ada data finansial internal, catatan review internal, atau URL routing video. PDF tidak dikirim otomatis.
+3. **Customer PDF (Website `https://amtechev.com/admin/installation-confirmations/{id}`)**:
    - Buka halaman detail job di website.
    - Pilih bahasa PDF: **English (Default)** → Download/Preview PDF.
    - Pilih bahasa PDF: **Bahasa Melayu** → Download/Preview PDF.
